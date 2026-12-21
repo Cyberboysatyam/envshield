@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'unsafe-inline'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>EnvShield — Local .env Check</title>
+<style>
+:root{color-scheme:dark;--bg:#101b19;--panel:#182723;--ink:#eff8ef;--muted:#b0c4b8;--edge:#3a5148;--mint:#a8f5c6;--warn:#ffda93;--danger:#ffb6aa;font-family:system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top right,#244539,var(--bg) 42%);color:var(--ink);line-height:1.55}main{max-width:1050px;margin:auto;padding:30px clamp(15px,4vw,48px) 55px}
+.top{display:flex;align-items:center;gap:12px;color:var(--mint);font-weight:750;letter-spacing:.16em;font-size:.76rem;text-transform:uppercase}.top strong{background:#2b4a3d;padding:5px 8px;border-radius:5px}
+h1{font-size:clamp(2.9rem,8vw,5.6rem);letter-spacing:-.075em;line-height:.97;margin:29px 0 16px}header p{max-width:62ch;color:var(--muted);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.panel{border:1px solid var(--edge);background:var(--panel);border-radius:12px;padding:17px}.panel label{font-size:.92rem;font-weight:750}.panel p{color:var(--muted);font-size:.82rem;margin:3px 0 10px}
+textarea{width:100%;min-height:180px;resize:vertical;background:#0d1714;border:1px solid var(--edge);border-radius:8px;padding:12px;color:var(--ink);font: .85rem/1.6 ui-monospace,monospace}textarea::placeholder{color:#8aa093}
+.actions{display:flex;flex-wrap:wrap;gap:9px;margin:14px 0 26px}button{background:#263e33;border:1px solid var(--edge);color:var(--ink);font:inherit;font-weight:650;border-radius:8px;padding:8px 13px;cursor:pointer}button.primary{background:var(--mint);color:#102c20;border-color:var(--mint)}button:hover{filter:brightness(1.12)}:focus-visible{outline:2px solid var(--warn);outline-offset:3px}
+.results h2{margin:0;font-size:1.55rem;letter-spacing:-.04em}.results p{color:var(--muted)}ol{list-style:none;padding:0;display:grid;gap:7px}li{border:1px solid var(--edge);border-radius:8px;padding:10px 13px;overflow-wrap:anywhere}li span{margin-right:.8em;font-weight:750;color:var(--mint)}li[data-level=high] span{color:var(--danger)}li[data-level=review] span{color:var(--warn)}footer{font-size:.8rem;color:var(--muted);margin-top:25px}code{color:var(--mint)}@media(max-width:620px){.grid{grid-template-columns:1fr}textarea{min-height:125px}}
+</style>
+<script src="checker.js" defer></script>
+</head>
+<body>
+<main>
+<header>
+<div class="top"><strong>ES</strong> Developer tools / Day 01</div>
+<h1>EnvShield</h1>
+<p>Check a <code>.env</code> locally before you commit or deploy. Compare it with a template, catch duplicate settings, and flag password-like keys intended for frontend bundles.</p>
+</header>
+<div class="grid">
+<section class="panel"><label for="env">Environment file</label><p id="env-hint">Paste dotenv text. Avoid entering production credentials into any website.</p><textarea id="env" aria-describedby="env-hint" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="250000" placeholder="APP_PORT=3000"></textarea></section>
+<section class="panel"><label for="sample">Example or expected keys <small>(optional)</small></label><p id="sample-hint">Paste a matching <code>.env.example</code> to check for missing and extra keys.</p><textarea id="sample" aria-describedby="sample-hint" spellcheck="false" autocomplete="off" autocapitalize="none" maxlength="250000" placeholder="APP_PORT="></textarea></section>
+</div>
+<div class="actions"><button class="primary" id="check">Check configuration</button><button id="example">Load fake example</button><button id="clear">Clear</button></div>
+<section class="results" aria-labelledby="results-heading"><h2 id="results-heading">Findings</h2><p id="summary" role="status" aria-live="polite">Nothing checked yet.</p><ol id="findings" aria-label="Configuration findings"></ol></section>
+<footer>No uploads, telemetry, or browser storage by the app. Findings include key names and line numbers, never values. Close the tab when you’re done.</footer>
+</main>
+</body>
+</html>
